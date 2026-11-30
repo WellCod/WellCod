@@ -58,8 +58,11 @@ minijogos. O servidor valida movimentos e acesso às salas, e o cliente prevê o
 passos e interpola os avatares.
 
 - **Prévia antes do login.** A tela de entrada mostra a Sala Aurora, o lounge e a área de jogos.
-- **Recepcionista com voz local.** Atende em português e destaca rotas no mapa.
-  Faster Whisper, Qwen e Piper rodam na máquina da demo, sem chave de API.
+- **Controles no celular.** A barra do mapa dá acesso a **Conversar** e **Mapa**
+  e reúne zoom e diagnóstico no menu **Mais**.
+- **Recepcionista com voz local.** Atende em português na cabine redesenhada,
+  com balcão verde em pixel art, e destaca rotas no mapa. Faster Whisper, Qwen
+  e Piper rodam na máquina da demo, sem chave de API.
 - **Aquário e corrida multiplayer.** Alimente os animais do aquário interativo ou
   dispute uma corrida 1x1 com um jogador em cada fliperama.
 - **Compartilhamento de tela.** Em salas de reunião e chamadas privadas, a nova interface permite assistir em tela cheia, minimizar e restaurar o vídeo ou usar uma janela flutuante sobre o mapa. Quem recebe pode mover e redimensionar a janela, reabrir com os ajustes salvos no mesmo navegador e usar **Redefinir janela** para voltar à posição e ao tamanho padrão.
