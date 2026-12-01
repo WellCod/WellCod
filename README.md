@@ -40,6 +40,9 @@ imutáveis, com auditoria, implantação gradual e rollback.
 
 - **Agentes e workflows.** Handoff entre especialistas, etapas paralelas, revisão
   humana e ferramentas MCP com confirmação.
+- **OAuth para clientes MCP.** Tokens de curta duração com audiência exclusiva
+  do endpoint MCP. O Automata aplica permissões por ferramenta e recurso a cada
+  cliente. [Guia de configuração](https://github.com/WellCod/automata/blob/main/docs/api-integracao.md#configurar-oauth-no-servidor-mcp).
 - **RAG e governança.** Busca no pgvector, conectores para GitHub, S3,
   SharePoint e Google Drive, SSO por OIDC, guardrails de dados pessoais e controles
   de custo por execução e usuário.
