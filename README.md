@@ -21,11 +21,27 @@ AI Engineer in São Paulo, Brazil. I work with Python/FastAPI and TypeScript/Nex
 I operate dozens of production AI agents that handle thousands of conversations over
 WhatsApp and voice. The platform I built with my team replaced an external vendor at
 about one tenth of the cost. I also worked on a project Meta recognized as a global
-WhatsApp case study.
+WhatsApp case study. Before software, I spent over a decade in infrastructure,
+networking and security.
 
-My portfolio includes Automata for operating AI agents, Pixelwork for real-time
-collaboration with a local Portuguese-speaking AI receptionist, multi-K for insurance
-quoting, and k-voice for GPU-streamed speech synthesis.
+- **[Automata](https://github.com/WellCod/automata)** — a platform to run AI agents in
+  production: immutable versions with canary rollout and rollback, per-agent LLM-as-judge
+  suites that gate releases, RAG on pgvector, MCP tools with human confirmation, OAuth for
+  MCP clients, personal-data guardrails and per-run cost caps. 45 ADRs, ~1,380 pytest
+  tests against real Postgres and 278 Vitest tests.
+- **[k-voice](https://github.com/WellCod/k-voice)** — a GPU-streaming text-to-speech
+  server for voice agents (LiveKit/SIP) and WhatsApp audio, with pt-BR normalization,
+  consent-based voice cloning, an MCP server and ElevenLabs fallback. 8 ADRs, 329 tests.
+- **[Pixelwork](https://github.com/WellCod/Pixelwork)** — a real-time 2D virtual office
+  with an authoritative server, client-side prediction, proximity audio/video over
+  LiveKit, and an AI voice receptionist running fully local (Faster Whisper, Qwen, Piper),
+  with no API key. Load-tested with 50 bots (p99 of 2 ms).
+- **[multi-K](https://github.com/WellCod/multi-k)** — multi-carrier insurance quoting:
+  each insurer is an isolated adapter behind one contract, exercised against a real
+  insurer API, with row-level security, a Postgres job queue and append-only audit.
+
+I build AI-native: Claude Code driven by written specs and phased plans, with tests
+and CI validating every change.
 
 </details>
 
@@ -49,28 +65,45 @@ imutáveis, com auditoria, implantação gradual e rollback.
 - **Qualidade e operação.** Suítes por agente com juiz por LLM podem bloquear a
   publicação. O canário compara erros, latência e custo, com traces OpenTelemetry
   sem o texto da conversa.
-- **Engenharia.** 43 ADRs, ~1.280 testes com PostgreSQL via Testcontainers, fila
-  durável e rotação de chaves durante a sessão.
+- **Engenharia.** 45 ADRs, ~1.380 testes pytest com PostgreSQL via Testcontainers,
+  278 testes Vitest, fila durável e rotação de chaves durante a sessão.
 
 `Python` · `FastAPI` · `Agno` · `PostgreSQL` · `pgvector` · `MCP` · `OpenTelemetry` · `Next.js` · `TypeScript`
 
-### [Pixelwork](https://github.com/WellCod/Pixelwork) — coworking virtual em pixel art
+### [k-voice](https://github.com/WellCod/k-voice) — servidor de síntese de voz com streaming em GPU
 
-Escritório 2D com mídia por proximidade, reuniões privadas, editor de mapas e
-minijogos. O servidor valida movimentos e acesso às salas, e o cliente prevê os
-passos e interpola os avatares.
+Servidor Qwen3-TTS próprio para agentes de voz em chamadas via LiveKit/SIP e para
+áudios de WhatsApp, atrás de uma interface única de motor.
 
-- **Prévia antes do login.** A tela de entrada mostra a Sala Aurora, o lounge e a área de jogos.
-- **Controles no celular.** A barra do mapa dá acesso a **Conversar** e **Mapa**
-  e reúne zoom e diagnóstico no menu **Mais**.
-- **Recepcionista com voz local.** Atende em português na cabine redesenhada,
-  com balcão verde em pixel art, e destaca rotas no mapa. Faster Whisper, Qwen
-  e Piper rodam na máquina da demo, sem chave de API.
-- **Aquário e corrida multiplayer.** Alimente os animais do aquário interativo ou
-  dispute uma corrida 1x1 com um jogador em cada fliperama.
-- **Compartilhamento de tela.** Em salas de reunião e chamadas privadas, a nova interface permite assistir em tela cheia, minimizar e restaurar o vídeo ou usar uma janela flutuante sobre o mapa. Quem recebe pode mover e redimensionar a janela, reabrir com os ajustes salvos no mesmo navegador e usar **Redefinir janela** para voltar à posição e ao tamanho padrão.
+- **Streaming.** Sintetiza enquanto recebe texto do LLM, permite interrupção
+  e reutiliza falas frequentes em cache. O fallback para ElevenLabs cobre fila cheia.
+- **Português do Brasil.** Normalização determinística e dicionário por cliente.
+  A transcrição automática mediu 1,7% de WER nas frases de referência.
+- **Vozes e integração.** Clonagem com consentimento e referências cifradas, plugin
+  LiveKit, síntese em lote, MCP e API compatível com ElevenLabs.
+- **Engenharia.** 8 ADRs, 329 testes com PostgreSQL via Testcontainers e mypy strict.
 
-`TypeScript` · `React` · `Phaser` · `Fastify` · `WebSocket` · `PostgreSQL` · `LiveKit`
+`Python` · `FastAPI` · `PyTorch + CUDA` · `Qwen3-TTS` · `LiveKit Agents` · `PostgreSQL` · `S3` · `MCP` · `Docker`
+
+### [Pixelwork](https://github.com/WellCod/Pixelwork) — coworking virtual em tempo real com recepcionista de IA por voz
+
+Escritório 2D em pixel art com voz e vídeo por proximidade. O foco é o núcleo de
+tempo real e uma recepcionista de IA que roda toda na máquina.
+
+- **Servidor autoritativo.** O cliente manda intenção, nunca posição. O servidor
+  valida movimento e acesso às salas, e o cliente prevê os passos e reconcilia.
+  O tick binário reduziu o tamanho por movimento em cerca de 10x.
+- **Mídia por proximidade.** LiveKit (SFU) com salas autorizadas pelo servidor,
+  reuniões privadas, chamadas 1:1 e compartilhamento de tela.
+- **Recepcionista com voz local.** Faster Whisper transcreve, Qwen interpreta e Piper
+  fala, sem chave de API, num worker Python supervisionado pelo servidor e ligado ao
+  LiveKit. Responde só a intenções permitidas, consultando o estado real do coworking,
+  e traça rotas no mapa. Áudio processado em memória e cota diária por coworking.
+- **Medido.** Teste de carga com 50 bots (p99 de 2 ms e 5% de CPU em máquina de
+  desenvolvimento), E2E no Playwright com LiveKit no CI e 312 ms (p50) até o primeiro
+  áudio da recepção, medido com os modelos simulados.
+
+`TypeScript` · `React` · `Phaser` · `Fastify` · `WebSocket` · `PostgreSQL` · `LiveKit` · `Faster Whisper` · `Piper`
 
 [Telas da demo](https://github.com/WellCod/Pixelwork#telas) · [Configuração e medições de voz local](https://github.com/WellCod/Pixelwork#recepcionista-com-voz-local)
 
@@ -84,21 +117,6 @@ corretora e auditoria append-only.
 
 `Python` · `FastAPI` · `PostgreSQL` · `React` · `TypeScript` · `Docker`
 
-### [k-voice](https://github.com/WellCod/k-voice) — servidor de síntese de voz com streaming em GPU
-
-Servidor Qwen3-TTS para chamadas via LiveKit/SIP e áudios de WhatsApp. A adoção
-no atendimento aguarda o teste cego e a medição de latência em GPU.
-
-- **Streaming.** Sintetiza enquanto recebe texto do LLM, permite interrupção
-  e reutiliza falas frequentes em cache. O fallback para ElevenLabs cobre fila cheia.
-- **Português do Brasil.** Normalização determinística e dicionário por cliente.
-  A transcrição automática mediu 1,7% de WER nas frases de referência.
-- **Vozes e integração.** Clonagem com consentimento e referências cifradas, plugin
-  LiveKit, síntese em lote, MCP e API compatível com ElevenLabs.
-- **Engenharia.** 8 ADRs, 329 testes com PostgreSQL via Testcontainers e mypy strict.
-
-`Python` · `FastAPI` · `PyTorch + CUDA` · `Qwen3-TTS` · `LiveKit Agents` · `PostgreSQL` · `S3` · `MCP` · `Docker`
-
 ---
 
 ## Como eu trabalho
@@ -109,6 +127,9 @@ no atendimento aguarda o teste cego e a medição de latência em GPU.
   mock de banco; com LLM, eval que mede comportamento e não só se o código roda.
 - **Segurança desde o primeiro commit.** Segredo fora do bundle, dado pessoal
   tratado na entrada, proteção contra SSRF e falha visível em vez de silenciosa.
+- **IA no próprio fluxo.** Desenvolvo com Claude Code a partir de specs e planos
+  por fase, com regras do projeto em `CLAUDE.md` e `AGENTS.md`; testes e CI validam
+  cada mudança.
 - **Leio log antes de chutar.** Penso em *failure mode* e trato credencial como
   responsabilidade, não como detalhe de configuração.
 
@@ -119,9 +140,9 @@ no atendimento aguarda o teste cego e a medição de latência em GPU.
 | | |
 |---|---|
 | **IA generativa** | Agno · Anthropic e OpenAI · RAG com pgvector · embeddings (Voyage, OpenAI) · MCP · evals |
-| **Backend** | Python · FastAPI · SQLAlchemy · Alembic · Node.js · Express |
+| **Voz** | LiveKit · Qwen3-TTS · Faster Whisper · Piper · telefonia (PABX, VoIP, SIP) |
+| **Backend** | Python · FastAPI · SQLAlchemy · Alembic · Node.js · Fastify · Express |
 | **Frontend** | TypeScript · React · Next.js · Tailwind CSS · TanStack Query |
 | **Dados** | PostgreSQL · pgvector · Redis · SQLite · MongoDB |
-| **Infra e DevOps** | AWS (EC2, S3) · Docker · Docker Compose · Nginx · Linux · GitHub Actions · Datadog |
+| **Infra e DevOps** | AWS (EC2, S3) · Docker · Docker Compose · Nginx · Linux · GitHub Actions · Datadog · OpenTelemetry |
 | **Fundamentos** | Redes (TCP/IP, DNS, VPN) · Segurança da informação · LGPD |
-
