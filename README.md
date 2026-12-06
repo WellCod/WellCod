@@ -140,7 +140,7 @@ corretora e auditoria append-only.
 | | |
 |---|---|
 | **IA generativa** | Agno · Anthropic e OpenAI · RAG com pgvector · embeddings (Voyage, OpenAI) · MCP · evals |
-| **Voz** | LiveKit · Qwen3-TTS · Faster Whisper · Piper · telefonia (PABX, VoIP, SIP) |
+| **Voz e telefonia** | Twilio · FreeSWITCH (SBC em produção) · SIP · PABX e VoIP · LiveKit · Qwen3-TTS · Faster Whisper · Piper |
 | **Backend** | Python · FastAPI · SQLAlchemy · Alembic · Node.js · Fastify · Express |
 | **Frontend** | TypeScript · React · Next.js · Tailwind CSS · TanStack Query |
 | **Dados** | PostgreSQL · pgvector · Redis · SQLite · MongoDB |
