@@ -24,11 +24,13 @@ about one tenth of the cost. I also worked on a project Meta recognized as a glo
 WhatsApp case study. Before software, I spent over a decade in infrastructure,
 networking and security.
 
-- **[Automata](https://github.com/WellCod/automata)** — a platform to run AI agents in
-  production: immutable versions with canary rollout and rollback, per-agent LLM-as-judge
-  suites that gate releases, RAG on pgvector, MCP tools with human confirmation, OAuth for
-  MCP clients, personal-data guardrails and per-run cost caps. 45 ADRs, ~1,380 pytest
-  tests against real Postgres and 278 Vitest tests.
+- **[Automata](https://github.com/WellCod/automata)** — an open-source platform
+  for teams to build, test and operate AI agents, multi-agent teams and workflows.
+  The platform includes versioned configuration with canary rollout and rollback,
+  publication gates, OAuth for MCP clients, tool contract review, and a durable
+  OpenTelemetry queue. The first public release is pending. A
+  [local demo](https://github.com/WellCod/automata/blob/main/DEMO.md) uses recorded
+  responses and runs without an LLM key.
 - **[k-voice](https://github.com/WellCod/k-voice)** — a GPU-streaming text-to-speech
   server for voice agents (LiveKit/SIP) and WhatsApp audio, with pt-BR normalization,
   consent-based voice cloning, an MCP server and ElevenLabs fallback. 8 ADRs, 329 tests.
@@ -49,26 +51,27 @@ and CI validating every change.
 
 ## Projetos
 
-### [Automata](https://github.com/WellCod/automata) — plataforma para operar agentes de IA em produção
+### [Automata](https://github.com/WellCod/automata) — plataforma de operação de agentes de IA
 
-Plataforma para equipes criarem e operarem agentes sem programar. As versões são
-imutáveis, com auditoria, implantação gradual e rollback.
+Projeto open source em desenvolvimento, com a Fase 55 concluída e a primeira
+release pública pendente. Equipes podem criar, testar e operar agentes, times
+multiagente e workflows pelo painel.
 
-- **Agentes e workflows.** Handoff entre especialistas, etapas paralelas, revisão
-  humana e ferramentas MCP com confirmação.
-- **OAuth para clientes MCP.** Tokens de curta duração com audiência exclusiva
-  do endpoint MCP. O Automata aplica permissões por ferramenta e recurso a cada
-  cliente. [Guia de configuração](https://github.com/WellCod/automata/blob/main/docs/api-integracao.md#configurar-oauth-no-servidor-mcp).
-- **RAG e governança.** Busca no pgvector, conectores para GitHub, S3,
-  SharePoint e Google Drive, SSO por OIDC, guardrails de dados pessoais e controles
-  de custo por execução e usuário.
-- **Qualidade e operação.** Suítes por agente com juiz por LLM podem bloquear a
-  publicação. O canário compara erros, latência e custo, com traces OpenTelemetry
-  sem o texto da conversa.
-- **Engenharia.** 45 ADRs, ~1.380 testes pytest com PostgreSQL via Testcontainers,
-  278 testes Vitest, fila durável e rotação de chaves durante a sessão.
+- **Publicação e revisão.** Versões imutáveis, canário, rollback, suítes que podem
+  bloquear a publicação e aprovação humana em ferramentas e etapas do workflow.
+- **Integração e segurança.** RAG com pgvector e conectores, SSO por OIDC, guardrails
+  de dados pessoais e OAuth para clientes MCP com tokens de curta duração,
+  audiência exclusiva e permissões por ferramenta e recurso. Mudanças de contrato
+  nas ferramentas exigem nova aprovação e deixam histórico.
+- **Operação.** Analytics de custo e latência, fila persistente de traces
+  OpenTelemetry e ensaio local de recuperação com backup cifrado e restauração
+  em banco separado.
 
 `Python` · `FastAPI` · `Agno` · `PostgreSQL` · `pgvector` · `MCP` · `OpenTelemetry` · `Next.js` · `TypeScript`
+
+[Demo local sem chave de LLM](https://github.com/WellCod/automata/blob/main/DEMO.md)
+· [Manual](https://github.com/WellCod/automata/blob/main/docs/manual/00-mapa.md)
+· [OAuth para MCP](https://github.com/WellCod/automata/blob/main/docs/api-integracao.md#configurar-oauth-no-servidor-mcp)
 
 ### [k-voice](https://github.com/WellCod/k-voice) — servidor de síntese de voz com streaming em GPU
 
